@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<meta name="description" content="Svar på vanliga frågor om ReuniteUF.">
+<title>Vanliga frågor — ReuniteUF</title>
+</head>
+<body>
+<header id="site-header"></header>
+<main><section><div class="wrap" style="max-width:760px">
+  <div class="center"><p class="eyebrow">FAQ</p><h1>Vanliga frågor</h1></div>
+  <div style="margin-top:32px">
+  <details><summary>Behöver jag eller hittaren en app?</summary><p>Nej. Hittaren skannar QR-koden med mobilkameran eller datorns webbkamera och hamnar direkt i chatten.</p></details>
+  <details><summary>Hur fungerar det?</summary><p>Du köper en bricka eller ett klistermärke, sätter fast den och registrerar den. Hittar någon din sak skannar de koden och chattar med dig för att bestämma var ni ses.</p></details>
+  <details><summary>Delar jag mitt telefonnummer med hittaren?</summary><p>Nej. Chatten är anonym, och du delar bara kontaktuppgifter om du själv väljer det.</p></details>
+  <details><summary>Hur länge sparas meddelandena?</summary><p>Meddelanden som är äldre än 7 dagar tas bort.</p></details>
+  <details><summary>Hur registrerar jag min bricka?</summary><p>Skanna QR-koden på brickan eller gå till <a href="hitta.html">Registrera bricka</a>, fyll i vad den sitter på och spara din privata ägarlänk.</p></details>
+  <details><summary>Jag har tappat bort min ägarlänk. Vad gör jag?</summary><p>Hör av dig till <a href="mailto:info.reuniteuf@gmail.com">info.reuniteuf@gmail.com</a> så hjälper vi dig.</p></details>
+  <details><summary>Hur betalar jag och hur lång är leveranstiden?</summary><p>Du betalar med Swish. Vi skickar med PostNord, och leveransen tar ungefär 2–6 arbetsdagar efter att betalningen kommit in.</p></details>
+  <details><summary>Vilka produkter finns?</summary><p>Klistermärken, nyckelringar och tryckbara klistermärken. Se <a href="produkter.html">produkter</a> för priser och paket.</p></details>
+  </div>
+</div></section></main>
+<footer id="site-footer"></footer>
+<script>
+/* Gemensam header (med hamburgarmeny) och footer. Ändra länkar och texter här en gång, så ändras alla sidor. */
+(function () {
+  var LOGO_ROWS = ["012789","0279","012789","3467","2345678","2345678","34567","012456","025","012"];
+  function logo() {
+    var r = "";
+    LOGO_ROWS.forEach(function (row, i) {
+      row.split("").forEach(function (c) {
+        r += '<rect x="' + c * 10 + '" y="' + i * 10 + '" width="7.6" height="7.6" rx="1.4"/>';
+      });
+    });
+    return '<svg class="logo-icon" viewBox="0 0 100 100" aria-hidden="true">' + r + "</svg>";
+  }
+  document.querySelectorAll('[data-logo]').forEach(function (e) { e.innerHTML = logo(); });
+
+  var EMAIL = "info.reuniteuf@gmail.com";
+  var NAV = [
+    ["index.html", "Hem"],
+    ["produkter.html", "Produkter"],
+    ["hur-det-funkar.html", "Hur det funkar"],
+    ["faq.html", "FAQ"],
+    ["index.html#om-oss", "Om oss"],
+    ["hitta.html", "Registrera bricka"],
+    ["konto.html", "Logga in"]
+  ];
+  var FOOTER_HIDE = ["hitta.html", "konto.html", "index.html#om-oss"];
+  var SOCIAL = [
+    ["Instagram", "https://www.instagram.com/reunite_uf"],
+    ["TikTok", "https://www.tiktok.com/@reunite_uf"],
+    ["Facebook", "https://www.facebook.com/61595058685563/"]
+  ];
+
+  function socialLinks() {
+    return SOCIAL.map(function (s) {
+      return '<a href="' + s[1] + '" target="_blank" rel="noopener">' + s[0] + "</a>";
+    }).join("");
+  }
+  function navLinks() {
+    return NAV.map(function (n) { return '<a href="' + n[0] + '">' + n[1] + "</a>"; }).join("");
+  }
+
+  var header = document.getElementById("site-header");
+  if (header) {
+    header.className = "site";
+    header.innerHTML =
+      '<div class="wrap"><a class="brand" href="index.html">' + logo() + "ReuniteUF</a>" +
+      '<button class="burger" id="menu-btn" aria-label="Öppna meny" aria-expanded="false" aria-controls="menu-panel"><span></span><span></span><span></span></button></div>' +
+      '<div class="menu-overlay" id="menu-overlay"></div>' +
+      '<aside class="menu-panel" id="menu-panel" aria-label="Meny">' +
+      '<button class="menu-close" id="menu-close" aria-label="Stäng meny">×</button>' +
+      "<nav>" + navLinks() + "</nav>" +
+      '<div class="menu-info"><p><strong>Borttappat men aldrig förlorat.</strong><br>Köp en QR-bricka, sätt fast den och låt den som hittar din sak chatta med dig, utan app och utan att dela ditt nummer.</p>' +
+      '<p>Frågor? <a href="mailto:' + EMAIL + '">' + EMAIL + "</a></p>" +
+      '<div class="follow">' + socialLinks() + "</div></div></aside>";
+
+    var root = document.documentElement;
+    var btn = document.getElementById("menu-btn");
+    function setMenu(open) {
+      root.classList.toggle("menu-open", open);
+      btn.setAttribute("aria-expanded", open);
+    }
+    btn.addEventListener("click", function () { setMenu(true); });
+    document.getElementById("menu-close").addEventListener("click", function () { setMenu(false); });
+    document.getElementById("menu-overlay").addEventListener("click", function () { setMenu(false); });
+    document.getElementById("menu-panel").addEventListener("click", function (e) {
+      if (e.target.tagName === "A") setMenu(false);
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+  }
+
+  var footer = document.getElementById("site-footer");
+  if (footer) {
+    footer.className = "site";
+    footer.innerHTML =
+      '<div class="wrap"><div class="cols">' +
+      '<div><div class="f-brand">' + logo() + "ReuniteUF</div>" +
+      '<p class="f-slogan">Borttappat men aldrig förlorat.</p>' +
+      '<p><a href="mailto:' + EMAIL + '">' + EMAIL + "</a></p>" +
+      '<div class="follow">Följ oss: ' + socialLinks() + "</div></div>" +
+      "<div><h4>Tjänsten</h4><ul>" +
+      NAV.filter(function (n) { return FOOTER_HIDE.indexOf(n[0]) < 0; }).map(function (n) { return '<li><a href="' + n[0] + '">' + n[1] + "</a></li>"; }).join("") + "</ul></div>" +
+      '<div><h4>Konto</h4><ul><li><a href="konto.html">Logga in</a></li><li><a href="hitta.html">Registrera bricka</a></li><li><a href="kop.html">Köp</a></li></ul></div>' +
+      '<div><h4>Juridiskt</h4><ul><li><a href="integritetspolicy.html">Integritetspolicy</a></li><li><a href="anvandarvillkor.html">Användarvillkor</a></li><li><a href="cookiepolicy.html">Cookiepolicy</a></li></ul></div>' +
+      "</div>" +
+      '<div class="sponsor-row"><span>Sponsrad av</span><a class="sponsor" href="https://www.loopia.se" target="_blank" rel="noopener"><img src="bilder/Loopia-loga.png" alt="Loopia Webbhotell"></a></div>' +
+      '<div class="f-bottom"><span>© ' + new Date().getFullYear() + ' ReuniteUF. Borttappat men aldrig förlorat.</span><span><a href="integritetspolicy.html">Integritetspolicy</a> · <a href="anvandarvillkor.html">Användarvillkor</a> · <a href="cookiepolicy.html">Cookiepolicy</a></span></div></div>';
+  }
+})();
+</script>
+</body>
+</html>

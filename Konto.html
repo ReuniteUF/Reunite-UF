@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<title>Logga in — ReuniteUF</title>
+<meta name="robots" content="noindex">
+</head>
+<body>
+<header id="site-header"></header>
+<main><section><div class="wrap" style="max-width:560px">
+  <div id="login-view">
+    <h1>Logga in</h1>
+    <p>Ange din e-post så skickar vi en inloggningslänk. Inget lösenord behövs. Första gången skapas ditt konto automatiskt.</p>
+    <form id="login-form" class="form-card">
+      <div class="field"><label for="email">E-post</label><input id="email" type="email" required autocomplete="email"></div>
+      <button class="btn btn-gold btn-block" id="login-btn">Skicka inloggningslänk</button>
+      <div id="login-msg" class="msg" role="status"></div>
+    </form>
+  </div>
+  <div id="profile-view" style="display:none">
+    <h1>Mina uppgifter</h1>
+    <p>Inloggad som <strong id="who"></strong>. Uppgifterna fylls i automatiskt när du handlar.</p>
+    <form id="profile-form" class="form-card">
+      <div class="field"><label for="p-name">Namn</label><input id="p-name" name="name" autocomplete="name"></div>
+      <div class="field"><label for="p-phone">Telefon</label><input id="p-phone" name="phone" type="tel" autocomplete="tel"></div>
+      <div class="field"><label for="p-address">Gatuadress</label><input id="p-address" name="address" autocomplete="street-address"></div>
+      <div class="row2">
+        <div class="field"><label for="p-zip">Postnummer</label><input id="p-zip" name="zip" inputmode="numeric" autocomplete="postal-code"></div>
+        <div class="field"><label for="p-city">Ort</label><input id="p-city" name="city" autocomplete="address-level2"></div>
+      </div>
+      <button class="btn btn-gold btn-block" id="save-btn">Spara</button>
+      <div id="save-msg" class="msg" role="status"></div>
+    </form>
+    <p style="margin-top:18px"><button type="button" class="btn btn-outline" id="logout-btn">Logga ut</button></p>
+  </div>
+</div></section></main>
+<footer id="site-footer"></footer>
+<script>
+/* Gemensam header (med hamburgarmeny) och footer. Ändra länkar och texter här en gång, så ändras alla sidor. */
+(function () {
+  var LOGO_ROWS = ["012789","0279","012789","3467","2345678","2345678","34567","012456","025","012"];
+  function logo() {
+    var r = "";
+    LOGO_ROWS.forEach(function (row, i) {
+      row.split("").forEach(function (c) {
+        r += '<rect x="' + c * 10 + '" y="' + i * 10 + '" width="7.6" height="7.6" rx="1.4"/>';
+      });
+    });
+    return '<svg class="logo-icon" viewBox="0 0 100 100" aria-hidden="true">' + r + "</svg>";
+  }
+  document.querySelectorAll('[data-logo]').forEach(function (e) { e.innerHTML = logo(); });
+
+  var EMAIL = "info.reuniteuf@gmail.com";
+  var NAV = [
+    ["index.html", "Hem"],
+    ["produkter.html", "Produkter"],
+    ["hur-det-funkar.html", "Hur det funkar"],
+    ["faq.html", "FAQ"],
+    ["index.html#om-oss", "Om oss"],
+    ["hitta.html", "Registrera bricka"],
+    ["konto.html", "Logga in"]
+  ];
+  var FOOTER_HIDE = ["hitta.html", "konto.html", "index.html#om-oss"];
+  var SOCIAL = [
+    ["Instagram", "https://www.instagram.com/reunite_uf"],
+    ["TikTok", "https://www.tiktok.com/@reunite_uf"],
+    ["Facebook", "https://www.facebook.com/61595058685563/"]
+  ];
+
+  function socialLinks() {
+    return SOCIAL.map(function (s) {
+      return '<a href="' + s[1] + '" target="_blank" rel="noopener">' + s[0] + "</a>";
+    }).join("");
+  }
+  function navLinks() {
+    return NAV.map(function (n) { return '<a href="' + n[0] + '">' + n[1] + "</a>"; }).join("");
+  }
+
+  var header = document.getElementById("site-header");
+  if (header) {
+    header.className = "site";
+    header.innerHTML =
+      '<div class="wrap"><a class="brand" href="index.html">' + logo() + "ReuniteUF</a>" +
+      '<button class="burger" id="menu-btn" aria-label="Öppna meny" aria-expanded="false" aria-controls="menu-panel"><span></span><span></span><span></span></button></div>' +
+      '<div class="menu-overlay" id="menu-overlay"></div>' +
+      '<aside class="menu-panel" id="menu-panel" aria-label="Meny">' +
+      '<button class="menu-close" id="menu-close" aria-label="Stäng meny">×</button>' +
+      "<nav>" + navLinks() + "</nav>" +
+      '<div class="menu-info"><p><strong>Borttappat men aldrig förlorat.</strong><br>Köp en QR-bricka, sätt fast den och låt den som hittar din sak chatta med dig, utan app och utan att dela ditt nummer.</p>' +
+      '<p>Frågor? <a href="mailto:' + EMAIL + '">' + EMAIL + "</a></p>" +
+      '<div class="follow">' + socialLinks() + "</div></div></aside>";
+
+    var root = document.documentElement;
+    var btn = document.getElementById("menu-btn");
+    function setMenu(open) {
+      root.classList.toggle("menu-open", open);
+      btn.setAttribute("aria-expanded", open);
+    }
+    btn.addEventListener("click", function () { setMenu(true); });
+    document.getElementById("menu-close").addEventListener("click", function () { setMenu(false); });
+    document.getElementById("menu-overlay").addEventListener("click", function () { setMenu(false); });
+    document.getElementById("menu-panel").addEventListener("click", function (e) {
+      if (e.target.tagName === "A") setMenu(false);
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+  }
+
+  var footer = document.getElementById("site-footer");
+  if (footer) {
+    footer.className = "site";
+    footer.innerHTML =
+      '<div class="wrap"><div class="cols">' +
+      '<div><div class="f-brand">' + logo() + "ReuniteUF</div>" +
+      '<p class="f-slogan">Borttappat men aldrig förlorat.</p>' +
+      '<p><a href="mailto:' + EMAIL + '">' + EMAIL + "</a></p>" +
+      '<div class="follow">Följ oss: ' + socialLinks() + "</div></div>" +
+      "<div><h4>Tjänsten</h4><ul>" +
+      NAV.filter(function (n) { return FOOTER_HIDE.indexOf(n[0]) < 0; }).map(function (n) { return '<li><a href="' + n[0] + '">' + n[1] + "</a></li>"; }).join("") + "</ul></div>" +
+      '<div><h4>Konto</h4><ul><li><a href="konto.html">Logga in</a></li><li><a href="hitta.html">Registrera bricka</a></li><li><a href="kop.html">Köp</a></li></ul></div>' +
+      '<div><h4>Juridiskt</h4><ul><li><a href="integritetspolicy.html">Integritetspolicy</a></li><li><a href="anvandarvillkor.html">Användarvillkor</a></li><li><a href="cookiepolicy.html">Cookiepolicy</a></li></ul></div>' +
+      "</div>" +
+      '<div class="sponsor-row"><span>Sponsrad av</span><a class="sponsor" href="https://www.loopia.se" target="_blank" rel="noopener"><img src="bilder/Loopia-loga.png" alt="Loopia Webbhotell"></a></div>' +
+      '<div class="f-bottom"><span>© ' + new Date().getFullYear() + ' ReuniteUF. Borttappat men aldrig förlorat.</span><span><a href="integritetspolicy.html">Integritetspolicy</a> · <a href="anvandarvillkor.html">Användarvillkor</a> · <a href="cookiepolicy.html">Cookiepolicy</a></span></div></div>';
+  }
+})();
+</script>
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+const supabase = createClient("https://ssvmvnhxxgfjoapwajzb.supabase.co", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNzdm12bmh4eGdmam9hcHdhanpiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgzNjc2MDUsImV4cCI6MjEwMzk0MzYwNX0.BzLIWOlPWMJiIAwgsGBPHp53miFamZW8klzKxjonJ9c");
+const $ = (id) => document.getElementById(id);
+let user = null, filled = false;
+
+supabase.auth.getSession().then(({ data }) => { user = data.session?.user || null; render(); });
+supabase.auth.onAuthStateChange((_e, s) => { user = s?.user || null; render(); });
+
+async function render() {
+  $("login-view").style.display = user ? "none" : "block";
+  $("profile-view").style.display = user ? "block" : "none";
+  if (!user) { filled = false; return; }
+  if (filled) return;
+  filled = true;
+  $("who").textContent = user.email;
+  const { data: p } = await supabase.from("profiles").select("*").eq("id", user.id).maybeSingle();
+  if (p) {
+    $("p-name").value = p.name || ""; $("p-phone").value = p.phone || "";
+    $("p-address").value = p.address || ""; $("p-zip").value = p.postal_code || ""; $("p-city").value = p.city || "";
+  }
+}
+
+$("login-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const btn = $("login-btn"), msg = $("login-msg");
+  btn.disabled = true; msg.className = "msg"; msg.textContent = "";
+  const { error } = await supabase.auth.signInWithOtp({
+    email: $("email").value.trim(),
+    options: { emailRedirectTo: location.origin + location.pathname },
+  });
+  btn.disabled = false;
+  if (error) { msg.textContent = "Något gick fel: " + error.message; msg.classList.add("err"); return; }
+  msg.textContent = "Klart! Kolla din e-post (även skräpposten) och tryck på länken för att logga in."; msg.classList.add("ok");
+});
+
+$("profile-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target).entries()), msg = $("save-msg");
+  msg.className = "msg";
+  const { error } = await supabase.from("profiles").upsert({
+    id: user.id, email: user.email, name: f.name, phone: f.phone,
+    address: f.address, postal_code: f.zip, city: f.city, updated_at: new Date().toISOString(),
+  });
+  if (error) { msg.textContent = "Något gick fel: " + error.message; msg.classList.add("err"); return; }
+  msg.textContent = "Sparat!"; msg.classList.add("ok");
+});
+
+$("logout-btn").addEventListener("click", async () => {
+  await supabase.auth.signOut();
+  $("profile-form").reset(); $("save-msg").textContent = ""; $("login-msg").textContent = "";
+});
+</script>
+</body>
+</html>

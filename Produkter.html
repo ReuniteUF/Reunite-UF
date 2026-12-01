@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<meta name="description" content="Klistermärken, nyckelringar och tryckbara klistermärken med unik QR-kod.">
+<title>Produkter — ReuniteUF</title>
+</head>
+<body>
+<header id="site-header"></header>
+<main><section><div class="wrap">
+  <div class="center"><p class="eyebrow">Produkter</p><h1>Våra produkter</h1><p>Välj en produkt för att läsa mer om material och priser.</p></div>
+  <div class="grid3" id="produkt-lista" style="margin-top:36px"></div>
+</div></section></main>
+<footer id="site-footer"></footer>
+<script>
+/* Gemensam header (med hamburgarmeny) och footer. Ändra länkar och texter här en gång, så ändras alla sidor. */
+(function () {
+  var LOGO_ROWS = ["012789","0279","012789","3467","2345678","2345678","34567","012456","025","012"];
+  function logo() {
+    var r = "";
+    LOGO_ROWS.forEach(function (row, i) {
+      row.split("").forEach(function (c) {
+        r += '<rect x="' + c * 10 + '" y="' + i * 10 + '" width="7.6" height="7.6" rx="1.4"/>';
+      });
+    });
+    return '<svg class="logo-icon" viewBox="0 0 100 100" aria-hidden="true">' + r + "</svg>";
+  }
+  document.querySelectorAll('[data-logo]').forEach(function (e) { e.innerHTML = logo(); });
+
+  var EMAIL = "info.reuniteuf@gmail.com";
+  var NAV = [
+    ["index.html", "Hem"],
+    ["produkter.html", "Produkter"],
+    ["hur-det-funkar.html", "Hur det funkar"],
+    ["faq.html", "FAQ"],
+    ["index.html#om-oss", "Om oss"],
+    ["hitta.html", "Registrera bricka"],
+    ["konto.html", "Logga in"]
+  ];
+  var FOOTER_HIDE = ["hitta.html", "konto.html", "index.html#om-oss"];
+  var SOCIAL = [
+    ["Instagram", "https://www.instagram.com/reunite_uf"],
+    ["TikTok", "https://www.tiktok.com/@reunite_uf"],
+    ["Facebook", "https://www.facebook.com/61595058685563/"]
+  ];
+
+  function socialLinks() {
+    return SOCIAL.map(function (s) {
+      return '<a href="' + s[1] + '" target="_blank" rel="noopener">' + s[0] + "</a>";
+    }).join("");
+  }
+  function navLinks() {
+    return NAV.map(function (n) { return '<a href="' + n[0] + '">' + n[1] + "</a>"; }).join("");
+  }
+
+  var header = document.getElementById("site-header");
+  if (header) {
+    header.className = "site";
+    header.innerHTML =
+      '<div class="wrap"><a class="brand" href="index.html">' + logo() + "ReuniteUF</a>" +
+      '<button class="burger" id="menu-btn" aria-label="Öppna meny" aria-expanded="false" aria-controls="menu-panel"><span></span><span></span><span></span></button></div>' +
+      '<div class="menu-overlay" id="menu-overlay"></div>' +
+      '<aside class="menu-panel" id="menu-panel" aria-label="Meny">' +
+      '<button class="menu-close" id="menu-close" aria-label="Stäng meny">×</button>' +
+      "<nav>" + navLinks() + "</nav>" +
+      '<div class="menu-info"><p><strong>Borttappat men aldrig förlorat.</strong><br>Köp en QR-bricka, sätt fast den och låt den som hittar din sak chatta med dig, utan app och utan att dela ditt nummer.</p>' +
+      '<p>Frågor? <a href="mailto:' + EMAIL + '">' + EMAIL + "</a></p>" +
+      '<div class="follow">' + socialLinks() + "</div></div></aside>";
+
+    var root = document.documentElement;
+    var btn = document.getElementById("menu-btn");
+    function setMenu(open) {
+      root.classList.toggle("menu-open", open);
+      btn.setAttribute("aria-expanded", open);
+    }
+    btn.addEventListener("click", function () { setMenu(true); });
+    document.getElementById("menu-close").addEventListener("click", function () { setMenu(false); });
+    document.getElementById("menu-overlay").addEventListener("click", function () { setMenu(false); });
+    document.getElementById("menu-panel").addEventListener("click", function (e) {
+      if (e.target.tagName === "A") setMenu(false);
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+  }
+
+  var footer = document.getElementById("site-footer");
+  if (footer) {
+    footer.className = "site";
+    footer.innerHTML =
+      '<div class="wrap"><div class="cols">' +
+      '<div><div class="f-brand">' + logo() + "ReuniteUF</div>" +
+      '<p class="f-slogan">Borttappat men aldrig förlorat.</p>' +
+      '<p><a href="mailto:' + EMAIL + '">' + EMAIL + "</a></p>" +
+      '<div class="follow">Följ oss: ' + socialLinks() + "</div></div>" +
+      "<div><h4>Tjänsten</h4><ul>" +
+      NAV.filter(function (n) { return FOOTER_HIDE.indexOf(n[0]) < 0; }).map(function (n) { return '<li><a href="' + n[0] + '">' + n[1] + "</a></li>"; }).join("") + "</ul></div>" +
+      '<div><h4>Konto</h4><ul><li><a href="konto.html">Logga in</a></li><li><a href="hitta.html">Registrera bricka</a></li><li><a href="kop.html">Köp</a></li></ul></div>' +
+      '<div><h4>Juridiskt</h4><ul><li><a href="integritetspolicy.html">Integritetspolicy</a></li><li><a href="anvandarvillkor.html">Användarvillkor</a></li><li><a href="cookiepolicy.html">Cookiepolicy</a></li></ul></div>' +
+      "</div>" +
+      '<div class="sponsor-row"><span>Sponsrad av</span><a class="sponsor" href="https://www.loopia.se" target="_blank" rel="noopener"><img src="bilder/Loopia-loga.png" alt="Loopia Webbhotell"></a></div>' +
+      '<div class="f-bottom"><span>© ' + new Date().getFullYear() + ' ReuniteUF. Borttappat men aldrig förlorat.</span><span><a href="integritetspolicy.html">Integritetspolicy</a> · <a href="anvandarvillkor.html">Användarvillkor</a> · <a href="cookiepolicy.html">Cookiepolicy</a></span></div></div>';
+  }
+})();
+</script>
+<script>
+/* Produktdata + utritning av produktlistan och produktsidan.
+   Ändra priser, texter och material här. */
+var PRODUKTER = {
+  klistermarke: {
+    namn: "Klistermärke",
+    kort: "Klistermärke med unik QR-kod, för saker som inte går att hänga något på.",
+    beskrivning: "Ett klistermärke med din unika QR-kod. Perfekt för laptops, mobilskal, skateboards och annat som saknar plats för en bricka.",
+    material: "Laminerat papper",
+    bild: "bilder/klistermarke.jpg",
+    paket: [{ antal: 1, pris: 15 }, { antal: 6, pris: 49 }, { antal: 10, pris: 79 }]
+  },
+  nyckelring: {
+    namn: "Nyckelring",
+    kort: "Hängande QR-bricka, perfekt för nycklar, väskor och husdjur.",
+    beskrivning: "En bricka med din unika QR-kod som du hänger på nycklar, väskor, ryggsäckar eller husdjurshalsband.",
+    material: "Plast",
+    bilder: [
+      { src: "bilder/nyckelring-fram.jpg", etikett: "Framsida" },
+      { src: "bilder/nyckelring-bak.jpg", etikett: "Baksida" }
+    ],
+    paket: [{ antal: 1, pris: 99 }]
+  },
+  tryckbar: {
+    namn: "Tryckbara klistermärken",
+    kort: "Klistermärken med QR-kod som du enkelt trycker fast. Video visar hur.",
+    beskrivning: "Tryckbara klistermärken med din unika QR-kod. Se videon nedan för hur du applicerar dem.",
+    material: "Laminerat papper",
+    bild: "bilder/tryckbar.jpg",
+    video: "bilder/applicera-klistermarke.mp4",
+    paket: [{ antal: 1, pris: 15 }, { antal: 6, pris: 49 }, { antal: 10, pris: 79 }]
+  }
+};
+
+function esc(s) {
+  var d = document.createElement("div");
+  d.textContent = s;
+  return d.innerHTML;
+}
+function bild(p) {
+  if (p.bilder && p.bilder.length > 1) {
+    return '<div class="pimg slider"><div class="slides" data-labels="' + esc(p.bilder.map(function (b) { return b.etikett; }).join("|")) + '">' +
+      p.bilder.map(function (b) { return '<img src="' + b.src + '" alt="' + esc(p.namn + " – " + b.etikett.toLowerCase()) + '">'; }).join("") + "</div>" +
+      '<button type="button" class="s-btn s-prev" data-dir="prev" aria-label="Föregående bild">‹</button>' +
+      '<button type="button" class="s-btn s-next" data-dir="next" aria-label="Nästa bild">›</button>' +
+      '<span class="s-label">' + esc(p.bilder[0].etikett) + "</span>" +
+      '<span class="s-dots">' + p.bilder.map(function (b, i) { return '<i class="s-dot' + (i === 0 ? " on" : "") + '"></i>'; }).join("") + "</span></div>";
+  }
+  var src = p.bild || p.bilder[0].src;
+  return '<div class="pimg"><img src="' + src + '" alt="' + esc(p.namn) + '" onerror="this.remove()"></div>';
+}
+
+/* Bildspel: pilarna och swipe bläddrar mellan fram- och baksida */
+document.addEventListener("click", function (e) {
+  var b = e.target.closest && e.target.closest(".s-btn");
+  if (!b) return;
+  var s = b.parentNode.querySelector(".slides");
+  s.scrollBy({ left: (b.dataset.dir === "next" ? 1 : -1) * s.clientWidth, behavior: "smooth" });
+});
+document.addEventListener("scroll", function (e) {
+  var s = e.target;
+  if (!s.classList || !s.classList.contains("slides")) return;
+  var i = Math.round(s.scrollLeft / s.clientWidth);
+  s.parentNode.querySelectorAll(".s-dot").forEach(function (d, j) { d.classList.toggle("on", j === i); });
+  var l = s.parentNode.querySelector(".s-label");
+  if (l) l.textContent = s.dataset.labels.split("|")[i] || "";
+}, true);
+
+/* Lista (produkter.html och startsidan) */
+var lista = document.getElementById("produkt-lista");
+if (lista) {
+  lista.innerHTML = Object.keys(PRODUKTER).map(function (id) {
+    var p = PRODUKTER[id];
+    return '<article class="pcard">' + bild(p) + '<div class="pbody"><h3>' + esc(p.namn) + "</h3><p>" + esc(p.kort) +
+      '</p><p class="pris">från ' + p.paket[0].pris + ' kr</p><a class="btn btn-gold" href="produkt.html?p=' + id + '">Läs mer</a></div></article>';
+  }).join("");
+}
+
+/* Produktsida (produkt.html?p=klistermarke) */
+var detalj = document.getElementById("produkt-detalj");
+if (detalj) {
+  var id = new URLSearchParams(location.search).get("p");
+  var p = PRODUKTER[id];
+  if (!p) {
+    detalj.innerHTML = '<p>Vi hittar inte produkten. <a href="produkter.html">Se alla produkter</a>.</p>';
+  } else {
+    document.title = p.namn + " — ReuniteUF";
+    detalj.innerHTML =
+      '<div class="detail">' + bild(p) + "<div><h1>" + esc(p.namn) + "</h1><p>" + esc(p.beskrivning) + "</p>" +
+      "<h3>Material</h3><p>" + esc(p.material) + "</p><h3>Välj paket</h3>" +
+      '<div class="packs">' + p.paket.map(function (k, i) {
+        return '<label class="pack"><span><input type="radio" name="paket" value="' + i + '"' + (i === 0 ? " checked" : "") + ">" +
+          k.antal + (k.antal === 1 ? " styck" : " st") + "</span><span>" + k.pris + " kr</span></label>";
+      }).join("") + '</div><a class="btn btn-gold" id="kop-knapp" href="#">Köp</a></div></div>' +
+      (p.video ? '<div class="video-box"><video controls playsinline preload="metadata"><source src="' + p.video + '" type="video/mp4">Din webbläsare kan inte spela upp videon.</video></div>' : "");
+
+    function uppdatera() {
+      var k = p.paket[document.querySelector('input[name="paket"]:checked').value];
+      document.getElementById("kop-knapp").href = "kop.html?produkt=" + id + "&antal=" + k.antal;
+      document.getElementById("kop-knapp").textContent = "Köp " + k.antal + " för " + k.pris + " kr";
+    }
+    detalj.addEventListener("change", uppdatera);
+    uppdatera();
+  }
+}
+</script>
+</body>
+</html>

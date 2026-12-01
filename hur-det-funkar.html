@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<title>Hur det funkar — ReuniteUF</title>
+<meta name="description" content="Så gör du när du hittar en sak med en ReuniteUF-bricka.">
+</head>
+<body>
+<header id="site-header"></header>
+<main><section><div class="wrap" style="max-width:760px">
+  <div class="center"><p class="eyebrow">Hur det funkar</p><h1>Hittade du en ReuniteUF-bricka?</h1><p>Titta på videon så ser du hur du gör. Det tar under en minut och du behöver ingen app.</p></div>
+  <div class="video-box" style="margin-top:32px"><video controls playsinline preload="metadata"><source src="bilder/hitta-bricka.mp4" type="video/mp4">Din webbläsare kan inte spela upp videon.</video></div>
+  <div class="grid3" style="margin-top:36px">
+    <div class="step"><div class="num">1</div><h3>Skanna koden</h3><p>Använd mobilkameran, eller skanna med datorn nedan.</p></div>
+    <div class="step"><div class="num">2</div><h3>Skriv i chatten</h3><p>Du hamnar direkt i en chatt med ägaren, utan konto.</p></div>
+    <div class="step"><div class="num">3</div><h3>Stäm av en plats</h3><p>Bestäm tillsammans var ni ses så att saken kommer hem.</p></div>
+  </div>
+  <div class="center" style="margin-top:36px"><h3>Skanna med datorn</h3><p>Har du ingen mobil till hands? Skanna QR-koden med datorns webbkamera.</p><div data-scanner></div></div>
+</div></section></main>
+<footer id="site-footer"></footer>
+<script>
+/* Gemensam header (med hamburgarmeny) och footer. Ändra länkar och texter här en gång, så ändras alla sidor. */
+(function () {
+  var LOGO_ROWS = ["012789","0279","012789","3467","2345678","2345678","34567","012456","025","012"];
+  function logo() {
+    var r = "";
+    LOGO_ROWS.forEach(function (row, i) {
+      row.split("").forEach(function (c) {
+        r += '<rect x="' + c * 10 + '" y="' + i * 10 + '" width="7.6" height="7.6" rx="1.4"/>';
+      });
+    });
+    return '<svg class="logo-icon" viewBox="0 0 100 100" aria-hidden="true">' + r + "</svg>";
+  }
+  document.querySelectorAll('[data-logo]').forEach(function (e) { e.innerHTML = logo(); });
+
+  var EMAIL = "info.reuniteuf@gmail.com";
+  var NAV = [
+    ["index.html", "Hem"],
+    ["produkter.html", "Produkter"],
+    ["hur-det-funkar.html", "Hur det funkar"],
+    ["faq.html", "FAQ"],
+    ["index.html#om-oss", "Om oss"],
+    ["hitta.html", "Registrera bricka"],
+    ["konto.html", "Logga in"]
+  ];
+  var FOOTER_HIDE = ["hitta.html", "konto.html", "index.html#om-oss"];
+  var SOCIAL = [
+    ["Instagram", "https://www.instagram.com/reunite_uf"],
+    ["TikTok", "https://www.tiktok.com/@reunite_uf"],
+    ["Facebook", "https://www.facebook.com/61595058685563/"]
+  ];
+
+  function socialLinks() {
+    return SOCIAL.map(function (s) {
+      return '<a href="' + s[1] + '" target="_blank" rel="noopener">' + s[0] + "</a>";
+    }).join("");
+  }
+  function navLinks() {
+    return NAV.map(function (n) { return '<a href="' + n[0] + '">' + n[1] + "</a>"; }).join("");
+  }
+
+  var header = document.getElementById("site-header");
+  if (header) {
+    header.className = "site";
+    header.innerHTML =
+      '<div class="wrap"><a class="brand" href="index.html">' + logo() + "ReuniteUF</a>" +
+      '<button class="burger" id="menu-btn" aria-label="Öppna meny" aria-expanded="false" aria-controls="menu-panel"><span></span><span></span><span></span></button></div>' +
+      '<div class="menu-overlay" id="menu-overlay"></div>' +
+      '<aside class="menu-panel" id="menu-panel" aria-label="Meny">' +
+      '<button class="menu-close" id="menu-close" aria-label="Stäng meny">×</button>' +
+      "<nav>" + navLinks() + "</nav>" +
+      '<div class="menu-info"><p><strong>Borttappat men aldrig förlorat.</strong><br>Köp en QR-bricka, sätt fast den och låt den som hittar din sak chatta med dig, utan app och utan att dela ditt nummer.</p>' +
+      '<p>Frågor? <a href="mailto:' + EMAIL + '">' + EMAIL + "</a></p>" +
+      '<div class="follow">' + socialLinks() + "</div></div></aside>";
+
+    var root = document.documentElement;
+    var btn = document.getElementById("menu-btn");
+    function setMenu(open) {
+      root.classList.toggle("menu-open", open);
+      btn.setAttribute("aria-expanded", open);
+    }
+    btn.addEventListener("click", function () { setMenu(true); });
+    document.getElementById("menu-close").addEventListener("click", function () { setMenu(false); });
+    document.getElementById("menu-overlay").addEventListener("click", function () { setMenu(false); });
+    document.getElementById("menu-panel").addEventListener("click", function (e) {
+      if (e.target.tagName === "A") setMenu(false);
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+  }
+
+  var footer = document.getElementById("site-footer");
+  if (footer) {
+    footer.className = "site";
+    footer.innerHTML =
+      '<div class="wrap"><div class="cols">' +
+      '<div><div class="f-brand">' + logo() + "ReuniteUF</div>" +
+      '<p class="f-slogan">Borttappat men aldrig förlorat.</p>' +
+      '<p><a href="mailto:' + EMAIL + '">' + EMAIL + "</a></p>" +
+      '<div class="follow">Följ oss: ' + socialLinks() + "</div></div>" +
+      "<div><h4>Tjänsten</h4><ul>" +
+      NAV.filter(function (n) { return FOOTER_HIDE.indexOf(n[0]) < 0; }).map(function (n) { return '<li><a href="' + n[0] + '">' + n[1] + "</a></li>"; }).join("") + "</ul></div>" +
+      '<div><h4>Konto</h4><ul><li><a href="konto.html">Logga in</a></li><li><a href="hitta.html">Registrera bricka</a></li><li><a href="kop.html">Köp</a></li></ul></div>' +
+      '<div><h4>Juridiskt</h4><ul><li><a href="integritetspolicy.html">Integritetspolicy</a></li><li><a href="anvandarvillkor.html">Användarvillkor</a></li><li><a href="cookiepolicy.html">Cookiepolicy</a></li></ul></div>' +
+      "</div>" +
+      '<div class="sponsor-row"><span>Sponsrad av</span><a class="sponsor" href="https://www.loopia.se" target="_blank" rel="noopener"><img src="bilder/Loopia-loga.png" alt="Loopia Webbhotell"></a></div>' +
+      '<div class="f-bottom"><span>© ' + new Date().getFullYear() + ' ReuniteUF. Borttappat men aldrig förlorat.</span><span><a href="integritetspolicy.html">Integritetspolicy</a> · <a href="anvandarvillkor.html">Användarvillkor</a> · <a href="cookiepolicy.html">Cookiepolicy</a></span></div></div>';
+  }
+})();
+</script>
+<script>
+/* QR-skanner för dator (och mobil) via webbkameran. Lägg <div data-scanner></div> där knappen ska synas. */
+(function () {
+  var hosts = document.querySelectorAll("[data-scanner]");
+  if (!hosts.length) return;
+  var JSQR = "https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js";
+
+  function loadLib(cb) {
+    if (window.jsQR) return cb();
+    var s = document.createElement("script");
+    s.src = JSQR; s.onload = cb;
+    s.onerror = function () { cb(new Error("lib")); };
+    document.head.appendChild(s);
+  }
+  function idFrom(text) {
+    var code = (text || "").trim();
+    try { var u = new URL(code).searchParams.get("id"); if (u) code = u; } catch (e) {}
+    return /^[0-9a-f-]{20,}$/i.test(code) ? code : null;
+  }
+
+  hosts.forEach(function (host) {
+    host.innerHTML =
+      '<button type="button" class="btn btn-outline" data-start>📷 Skanna QR-kod med kameran</button>' +
+      '<div class="scan-box" hidden><video playsinline muted></video><canvas hidden></canvas>' +
+      '<p class="hint scan-msg" role="status"></p><button type="button" class="btn btn-outline" data-stop>Avbryt</button></div>';
+    var startBtn = host.querySelector("[data-start]"), stopBtn = host.querySelector("[data-stop]");
+    var box = host.querySelector(".scan-box"), video = host.querySelector("video");
+    var canvas = host.querySelector("canvas"), msg = host.querySelector(".scan-msg");
+    var stream = null, running = false;
+
+    function stop() {
+      running = false;
+      if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
+      stream = null; box.hidden = true; startBtn.hidden = false;
+    }
+    function tick() {
+      if (!running) return;
+      if (video.readyState === video.HAVE_ENOUGH_DATA) {
+        canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+        var ctx = canvas.getContext("2d", { willReadFrequently: true });
+        ctx.drawImage(video, 0, 0);
+        var img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        var res = window.jsQR(img.data, img.width, img.height);
+        if (res && res.data) {
+          var id = idFrom(res.data);
+          if (id) { stop(); location.href = "hitta.html?id=" + id; return; }
+          msg.textContent = "Det där är inte en ReuniteUF-kod. Prova igen.";
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+    startBtn.addEventListener("click", function () {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        box.hidden = false; msg.textContent = "Din webbläsare stöder inte kameraskanning."; return;
+      }
+      msg.textContent = "Startar kameran…"; box.hidden = false; startBtn.hidden = true;
+      loadLib(function (err) {
+        if (err) { msg.textContent = "Kunde inte ladda skannern. Kontrollera din anslutning."; startBtn.hidden = false; return; }
+        navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } }).then(function (s) {
+          stream = s; video.srcObject = s; video.play(); running = true;
+          msg.textContent = "Håll QR-koden framför kameran.";
+          tick();
+        }).catch(function () {
+          msg.textContent = "Vi fick inte tillgång till kameran. Tillåt kameran i webbläsaren och försök igen.";
+          startBtn.hidden = false;
+        });
+      });
+    });
+    stopBtn.addEventListener("click", stop);
+  });
+})();
+</script>
+</body>
+</html>
