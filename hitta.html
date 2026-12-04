@@ -32,6 +32,7 @@
 
   <div id="register-view" style="display:none">
     <h1>Registrera din bricka</h1>
+    <div class="chat-help"><strong>Så gör du</strong><ol><li>Skriv vad brickan sitter på, till exempel "Mina cykelnycklar".</li><li>Beskriv saken så att en hittare känner igen den.</li><li>Tryck på Registrera och spara ägarlänken du får. Den är din nyckel till chatten.</li></ol></div>
     <p>Det här är första gången koden används. Fyll i vad brickan sitter på så vet en hittare vad som ska lämnas tillbaka. Spara länken du får sedan, den är din privata ägarlänk till chatten.</p>
     <form id="register-form" class="form-card">
       <div class="field"><label for="title">Vad sitter brickan på?</label><input id="title" name="title" required maxlength="100" placeholder="T.ex. Mina cykelnycklar"></div>
@@ -54,16 +55,18 @@
   <div id="chat-view" style="display:none">
     <h1 id="item-title">Chatt</h1>
     <p id="item-desc"></p>
+    <div id="chat-help" class="chat-help"></div>
     <div class="chat">
       <div class="chat-head">
-        <span>Prata om saken och stäm av en plats att mötas på.</span>
+        <span class="chat-avatar" data-logo></span>
+        <div class="chat-who"><strong>Anonym chatt</strong><small>Bara ägaren och hittaren ser den här chatten</small></div>
         <button type="button" id="notif-btn" class="btn btn-outline" style="padding:6px 12px;font-size:.8rem;display:none"></button>
         <span id="role" class="role">Hittare</span>
       </div>
       <div class="chat-log" id="chat-log"></div>
       <form class="chat-input" id="chat-form">
         <input id="chat-text" placeholder="Skriv ett meddelande…" autocomplete="off" required maxlength="1000">
-        <button class="btn btn-dark">Skicka</button>
+        <button class="send" aria-label="Skicka">➤</button>
       </form>
     </div>
   </div>
@@ -300,6 +303,9 @@ async function openChat(item) {
   $("item-desc").textContent = item.description || "";
   $("role").textContent = isOwner ? "Du är ägaren" : "Hittare";
   $("role").classList.toggle("owner", isOwner);
+  $("chat-help").innerHTML = isOwner
+    ? "<strong>Så gör du som ägare</strong><ol><li>Någon har hittat din sak och kan skriva till dig här.</li><li>Svara i rutan längst ner och föreslå en plats att mötas på.</li><li>Tryck på 🔔 för notiser, så ser du när det kommer ett nytt meddelande.</li></ol>"
+    : "<strong>Så gör du</strong><ol><li>Skriv ett meddelande till ägaren i rutan längst ner och berätta var du hittade saken.</li><li>Föreslå en plats där ni kan mötas.</li><li>Du behöver inget konto, och ägaren ser inte ditt telefonnummer.</li></ol>";
   show(views.chat);
 
   const myRole = isOwner ? "agare" : "hittare";
@@ -318,7 +324,7 @@ async function openChat(item) {
     lastCount = msgs.length;
   }
   function render(msgs) {
-    if (!msgs.length) { log.innerHTML = '<p class="chat-empty">Inga meddelanden ännu, säg hej!</p>'; return; }
+    if (!msgs.length) { log.innerHTML = '<p class="chat-empty">Inga meddelanden ännu.<br>Skriv det första meddelandet i rutan nedan.</p>'; return; }
     log.innerHTML = msgs.map((m) => {
       const t = new Date(m.created_at).toLocaleTimeString("sv-SE", { hour: "2-digit", minute: "2-digit" });
       return `<div class="bubble ${m.sender === myRole ? "mine" : "theirs"}">${esc(m.content)}<small>${m.sender === "agare" ? "Ägare" : "Hittare"} · ${t}</small></div>`;

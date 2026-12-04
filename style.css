@@ -1,7 +1,8 @@
 /* ReuniteUF — gemensam stilmall. Ändra färger i :root nedan. */
 :root{--bg:#fff;--soft:#F3F8F5;--ink:#14181A;--muted:#55605C;--green:#1F6B4A;--green-dark:#123F2B;--pink:#E2708C;--coral:#B24B33;--line:rgba(20,24,26,.12);--r:24px;--max:1080px}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{overflow-x:hidden}
 html.menu-open{overflow:hidden}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Manrope',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.1;letter-spacing:-.01em;margin:0 0 .4em}
@@ -31,9 +32,9 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .burger{width:46px;height:46px;border:0;border-radius:50%;background:var(--green);cursor:pointer;display:grid;place-content:center;gap:5px}
 .burger span{display:block;width:20px;height:2.5px;border-radius:2px;background:#fff}
 .menu-overlay{position:fixed;inset:0;background:rgba(20,24,26,.5);opacity:0;visibility:hidden;transition:.25s;z-index:90}
-.menu-panel{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--green);color:#fff;z-index:100;padding:24px 28px;overflow-y:auto;transform:translateX(100%);transition:transform .3s}
+.menu-panel{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--green);color:#fff;z-index:100;padding:24px 28px;overflow-y:auto;transform:translateX(100%);visibility:hidden;transition:transform .3s,visibility .3s}
 .menu-open .menu-overlay{opacity:1;visibility:visible}
-.menu-open .menu-panel{transform:none}
+.menu-open .menu-panel{transform:none;visibility:visible}
 .menu-close{margin-left:auto;display:block;width:44px;height:44px;border-radius:50%;border:1.5px solid #fff;background:none;color:#fff;font-size:1.4rem;cursor:pointer}
 .menu-panel nav{display:grid;gap:4px;margin:20px 0 28px}
 .menu-panel nav a{font:600 1.7rem 'Fraunces',serif;text-decoration:none;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.18)}
@@ -47,7 +48,7 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
 .tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:20px 0 0;list-style:none}
 .tags li{font-size:.85rem;font-weight:600;color:var(--green-dark);background:#fff;border:1px solid var(--line);padding:6px 14px;border-radius:999px}
-.brand-card{background:var(--green);color:#fff;border-radius:32px;padding:48px 34px;display:grid;justify-items:center;gap:14px;box-shadow:0 24px 50px rgba(18,63,43,.25);transform:rotate(-2deg)}
+.brand-card{background:var(--green);color:#fff;border-radius:32px;padding:48px 34px;display:grid;justify-items:center;gap:14px;box-shadow:0 24px 50px rgba(18,63,43,.25)}
 .brand-card .logo-icon{width:72px;height:72px}
 .brand-card .word{font:600 2.6rem 'Fraunces',serif;margin:0;color:#fff}
 .brand-card .tagline{margin:0;color:#fff;letter-spacing:.16em;font-weight:700;font-size:.78rem;text-transform:uppercase}
@@ -148,3 +149,62 @@ footer.site ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
 .msg{margin-top:12px;font-weight:600}.msg.err{color:var(--coral)}.msg.ok{color:var(--green-dark)}
 .btn[disabled]{opacity:.5;cursor:not-allowed}.btn-block{width:100%}
 @media(max-width:860px){.row2,.picker{grid-template-columns:1fr}}
+
+/* ================= TILLÄGG: hitta/admin, chatt, juridik ================= */
+.notice{border-radius:16px;padding:20px 22px;border:1px solid var(--line);background:var(--soft)}
+.notice.warn{border-color:#BFE0CE;background:#EFF8F3;color:var(--green-dark)}
+.notice.err{border-color:#E1B3A5;background:#FBEAE4;color:#7A311D}
+.notice p{color:inherit}
+.inline-form{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.inline-form input{flex:1;min-width:200px;padding:14px 16px;border-radius:12px;border:1.5px solid var(--line);font:inherit}
+.copy-box{background:var(--soft);border:1px dashed var(--line);border-radius:10px;padding:10px 14px;font-size:.85rem;word-break:break-all;margin:10px 0}
+.qr-preview{display:flex;justify-content:center;padding:18px;background:#fff;border-radius:14px;border:1px solid var(--line)}
+.stack{display:grid;gap:10px}
+
+/* Större formulärfält */
+.form-card{padding:32px}
+.form-card .field label{font-size:1rem;margin-bottom:8px}
+.form-card .field input,.form-card .field textarea{padding:16px 18px;font-size:1.05rem;border:1.5px solid var(--line);border-radius:14px}
+.form-card .field textarea{min-height:130px}
+.form-card .btn-block{padding:17px;font-size:1.05rem}
+
+/* Chatt */
+.chat-help{background:#EFF8F3;border:1px solid #BFE0CE;border-radius:18px;padding:18px 22px;margin:0 0 20px;color:var(--green-dark)}
+.chat-help strong{display:block;margin-bottom:6px}
+.chat-help ol{margin:0;padding-left:1.2em}
+.chat-help li{margin-bottom:4px}
+.chat{height:min(680px,calc(100vh - 140px));min-height:480px;background:#fff;border:1px solid var(--line);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 12px 40px rgba(18,63,43,.12)}
+.chat-head{background:var(--green);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px}
+.chat-avatar{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-content:center;flex:none;color:#fff}
+.chat-avatar .logo-icon{width:24px;height:24px}
+.chat-who{flex:1;line-height:1.25}
+.chat-who strong{display:block}
+.chat-who small{opacity:.85;font-size:.8rem}
+.role{font-size:.78rem;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--ink);color:#fff;white-space:nowrap}
+.role.owner{background:var(--green)}
+.chat-head .role{background:#fff;color:var(--green-dark)}
+.chat-head .btn-outline{border-color:#fff;color:#fff}
+.chat-log{flex:1;overflow-y:auto;padding:20px 18px;display:flex;flex-direction:column;gap:8px;background:#EEF4F0}
+.bubble{max-width:78%;padding:10px 14px 6px;border-radius:20px;font-size:1rem;line-height:1.45;box-shadow:0 1px 1px rgba(0,0,0,.06);overflow-wrap:anywhere}
+.bubble small{display:block;text-align:right;font-size:.72rem;margin-top:3px;opacity:.7}
+.bubble.mine{align-self:flex-end;background:var(--green);color:#fff;border-bottom-right-radius:6px}
+.bubble.theirs{align-self:flex-start;background:#fff;color:var(--ink);border-bottom-left-radius:6px}
+.chat-empty{margin:auto;text-align:center;color:var(--muted);max-width:260px}
+.chat-input{display:flex;gap:10px;padding:12px;background:#fff;border-top:1px solid var(--line);align-items:center}
+.chat-input input{flex:1;min-width:0;padding:15px 20px;font-size:1rem;border-radius:999px;border:1.5px solid var(--line);background:#F6F8F7}
+.chat-input input:focus{outline:2px solid var(--green);background:#fff}
+.chat-input .send{width:52px;height:52px;border-radius:50%;border:0;background:var(--green);color:#fff;font-size:1.3rem;cursor:pointer;flex:none}
+.chat-input .send:hover{background:var(--green-dark)}
+
+/* Juridiska sidor, footer-detaljer, reserverad plats (hindrar att sidan hoppar) */
+.legal h2{font-size:1.4rem;margin-top:1.6em}
+.legal ul{color:var(--muted);padding-left:1.2em}
+.legal li{margin-bottom:.4em}
+.sponsor-row{display:flex;align-items:center;gap:14px;margin-top:40px;color:#DDEFE5;font-size:.9rem}
+.f-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.f-bottom a{text-decoration:none}
+#site-header{min-height:69px}
+#site-footer{min-height:420px}
+/* Liten video */
+.video-small{width:fit-content;max-width:100%;margin:32px auto 0}
+.video-small video{width:auto;height:auto;max-width:100%;max-height:320px}
