@@ -38,6 +38,7 @@
       <div class="field"><label for="title">Vad sitter brickan på?</label><input id="title" name="title" required maxlength="100" placeholder="T.ex. Mina cykelnycklar"></div>
       <div class="field"><label for="description">Beskrivning</label><textarea id="description" name="description" rows="3" maxlength="500" placeholder="Färg, märke eller annat som hjälper hittaren känna igen den"></textarea></div>
       <div class="field"><label for="owner-contact">Ditt namn (syns bara för oss)</label><input id="owner-contact" name="owner_contact" maxlength="100"><p class="hint">Visas aldrig för den som hittar din sak.</p></div>
+      <div class="field"><label for="owner-email">E-post för notiser (valfritt)</label><input id="owner-email" name="owner_email" type="email" maxlength="200" autocomplete="email"><p class="hint">Vi mejlar dig när någon skriver till dig om saken. Adressen visas aldrig för den som hittar den.</p></div>
       <button class="btn btn-gold btn-block" id="register-btn">Registrera bricka</button>
       <div id="register-msg" class="msg" role="status"></div>
     </form>
@@ -287,6 +288,11 @@ function setupRegister() {
       return;
     }
     const link = `${location.origin}${location.pathname}?id=${itemId}&key=${key}`;
+    const email = (f.owner_email || "").trim();
+    if (email) {
+      const { error: e2 } = await supabase.rpc("set_notify_email", { p_id: itemId, p_key: key, p_email: email, p_link: link });
+      if (e2) console.error(e2);
+    }
     $("owner-link-box").textContent = link;
     $("go-chat").addEventListener("click", () => (location.href = link));
     show(views.ownerLink);
