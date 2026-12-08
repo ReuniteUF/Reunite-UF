@@ -135,7 +135,7 @@
 
   hosts.forEach(function (host) {
     host.innerHTML =
-      '<button type="button" class="btn btn-outline" data-start>📷 Skanna QR-kod med kameran</button>' +
+      '<button type="button" class="btn btn-outline" data-start>Skanna QR-kod med kameran</button>' +
       '<div class="scan-box" hidden><video playsinline muted></video><canvas hidden></canvas>' +
       '<p class="hint scan-msg" role="status"></p><button type="button" class="btn btn-outline" data-stop>Avbryt</button></div>';
     var startBtn = host.querySelector("[data-start]"), stopBtn = host.querySelector("[data-stop]");
