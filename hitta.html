@@ -96,9 +96,9 @@
     ["faq.html", "FAQ"],
     ["index.html#om-oss", "Om oss"],
     ["hitta.html", "Registrera bricka"],
-    ["konto.html", "Logga in"]
+    ["Konto.html", "Logga in"]
   ];
-  var FOOTER_HIDE = ["hitta.html", "konto.html", "index.html#om-oss"];
+  var FOOTER_HIDE = ["hitta.html", "Konto.html", "index.html#om-oss"];
   var SOCIAL = [
     ["Instagram", "https://www.instagram.com/reunite_uf"],
     ["TikTok", "https://www.tiktok.com/@reunite_uf"],
@@ -154,7 +154,7 @@
       '<div class="follow">Följ oss: ' + socialLinks() + "</div></div>" +
       "<div><h4>Tjänsten</h4><ul>" +
       NAV.filter(function (n) { return FOOTER_HIDE.indexOf(n[0]) < 0; }).map(function (n) { return '<li><a href="' + n[0] + '">' + n[1] + "</a></li>"; }).join("") + "</ul></div>" +
-      '<div><h4>Konto</h4><ul><li><a href="konto.html">Logga in</a></li><li><a href="hitta.html">Registrera bricka</a></li><li><a href="kop.html">Köp</a></li></ul></div>' +
+      '<div><h4>Konto</h4><ul><li><a href="Konto.html">Logga in</a></li><li><a href="hitta.html">Registrera bricka</a></li><li><a href="kop.html">Köp</a></li></ul></div>' +
       '<div><h4>Juridiskt</h4><ul><li><a href="integritetspolicy.html">Integritetspolicy</a></li><li><a href="Anvandarvillkor.html">Användarvillkor</a></li><li><a href="cookiepolicy.html">Cookiepolicy</a></li></ul></div>' +
       "</div>" +
       '<div class="sponsor-row"><span>Sponsrad av</span><a class="sponsor" href="https://www.loopia.se" target="_blank" rel="noopener"><img src="bilder/Loopia-loga.png" alt="Loopia Webbhotell"></a></div>' +
